@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf8ff">
+  <title>Секреты безопасного Интернета</title>
+  <style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#17375b;background:#edf8ff;font-synthesis:none;--blue:#1664df;--turquoise:#19b9b0;--yellow:#ffda58}*{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 86% 33%,#d8f7f1 0,transparent 46%),radial-gradient(ellipse at 6% 81%,#dceeff 0,transparent 46%),#edf8ff}button{font:inherit}[hidden]{display:none!important}.app{max-width:1180px;min-height:100svh;margin:auto;padding:30px 48px 22px;display:flex;flex-direction:column}.welcome{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;align-items:center;flex:1;column-gap:28px;padding:38px 0 26px}.intro{align-self:end;padding-bottom:26px}.eyebrow{font-size:18px;font-style:italic;font-weight:600;color:#34748b;margin:0 0 19px}h1{font-size:clamp(40px,4.6vw,60px);line-height:1.12;letter-spacing:-2px;margin:0;font-weight:800}h1>span{color:var(--blue)}.description{font-size:20px;line-height:1.65;color:#526e88;margin:22px 0 0}.action-area{align-self:start}.button{border:0;border-radius:19px;min-height:66px;padding:17px 29px;font-size:22px;font-weight:700;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:40px;transition:transform .2s,box-shadow .2s,background .2s}.primary{background:var(--blue);color:#fff;box-shadow:0 9px 0 #d2e4fa,0 14px 28px #1664df20}.button:hover{background:#1057c8;transform:translateY(-2px);box-shadow:0 11px 0 #d2e4fa,0 17px 28px #1664df25}.button:active{transform:translateY(3px);box-shadow:0 4px 0 #d2e4fa}.button:focus-visible{outline:4px solid #987400;outline-offset:6px}footer{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;color:#627b93;padding:14px 0}.footer-separator{color:#9bb3c4;margin:0 3px}.illustration{position:relative;width:450px;height:485px;grid-column:2;grid-row:1/3;justify-self:center;isolation:isolate}.orbit{position:absolute;border-radius:50%;z-index:-1}.orbit-one{width:370px;height:370px;top:48px;left:39px;background:#c9efeb}.orbit-two{width:435px;height:435px;top:16px;left:8px;border:1px dashed #a6d9de}.phone{position:absolute;width:222px;height:412px;left:115px;top:24px;background:#f9fdff;border:8px solid #244c70;border-radius:38px;transform:rotate(-7deg);box-shadow:12px 18px 0 #699fa61a,0 25px 38px #265b6e22;padding:19px 14px;overflow:hidden}.phone-camera{position:absolute;top:0;width:79px;height:16px;background:#244c70;left:63px;border-radius:0 0 12px 12px}.phone-status{display:flex;justify-content:space-between;font-size:9px;font-weight:700;margin-bottom:34px}.phone-greeting{font-size:23px;font-weight:800}.phone-subtitle{font-size:9px;color:#7391a3;margin-top:5px}.shield{width:103px;height:116px;margin:28px auto 13px;background:#1bbdb1;clip-path:polygon(50% 0,96% 17%,94% 56%,82% 78%,50% 100%,18% 78%,6% 56%,4% 17%);display:grid;place-items:center}.shield span{display:grid;place-items:center;width:59px;height:59px;border-radius:50%;background:#e6fffa;color:#10a498;font-size:42px;font-weight:700}.safe-pill{font-size:10px;color:#168d83;background:#e0f6ef;border-radius:20px;margin:0 auto 16px;padding:7px 8px;width:max-content;font-weight:700}.safe-pill span{display:inline-block;width:5px;height:5px;background:#13b399;border-radius:50%;margin-right:4px}.phone-home{position:absolute;bottom:7px;left:71px;width:65px;height:4px;border-radius:6px;background:#b1c6d6}.message{position:absolute;box-shadow:0 12px 26px #3164791a}.message-back{right:5px;top:83px;background:#4087ee;border-radius:19px 19px 19px 4px;padding:20px 18px;display:flex;gap:7px;transform:rotate(9deg)}.message-back span{width:9px;height:9px;background:#c9e3ff;border-radius:50%}.message-front{left:0;top:264px;display:flex;align-items:center;gap:9px;background:#fff;padding:15px 17px;border-radius:15px 15px 4px 15px;transform:rotate(-5deg)}.message-front b{font-size:12px}.message-front i{display:block;height:4px;width:95px;background:#dce9f2;border-radius:5px;margin-top:8px}.lock-tile{position:absolute;right:6px;top:294px;width:88px;height:93px;border:4px solid #fff6cf;border-radius:24px;background:var(--yellow);transform:rotate(12deg);box-shadow:0 12px 22px #a1832520;display:flex;align-items:center;flex-direction:column;padding-top:15px}.lock-loop{width:27px;height:24px;border:5px solid #876721;border-bottom:0;border-radius:20px 20px 0 0}.lock-body{background:#fffaf0;width:40px;height:31px;border-radius:7px;display:grid;place-items:center}.lock-body span{width:5px;height:12px;background:#876721;border-radius:5px}.illustration{animation:appear .7s ease both}.intro,.action-area{animation:appear .6s ease both}.message-back,.lock-tile{animation:float 5s ease-in-out infinite}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{translate:0 -7px}}@media(min-width:1000px){.app{min-height:max(760px,100svh)}}@media(max-width:900px){.app{padding:22px 22px 14px}.welcome{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:34px 0 16px;gap:0;text-align:center}.intro{padding:0;align-self:auto}.eyebrow{font-size:16px;margin-bottom:13px}h1{font-size:42px;letter-spacing:-1.5px}h1 br{display:none}h1>span{display:block}.description{font-size:17px;line-height:1.55;margin-top:16px}.illustration{grid-column:1;grid-row:2;width:450px;height:485px;zoom:.8;margin:17px 0 20px}.action-area{justify-self:center;width:min(100%,360px)}.button{width:100%;font-size:21px;min-height:64px}footer{font-size:13px;padding-top:24px}}@media(max-width:404px){.illustration{zoom:.74}}
+@media(max-width:380px){.app{padding-inline:16px}h1{font-size:36px}.illustration{zoom:.64}.description{font-size:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Ситуация 1 */
+.scenario {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 24px 0;
+  animation: appear .35s ease;
+}
+
+.shop-app {
+  width: min(100%, 560px);
+  overflow: hidden;
+  border: 1px solid #c6deef;
+  border-radius: 25px;
+  background: #fff;
+  box-shadow: 0 18px 40px #274e701a;
+}
+
+.shop-header {
+  padding: 20px;
+  background: linear-gradient(120deg, #dceeff, #d7f6ef);
+}
+
+.shop-progress {
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #ffdf73;
+  color: #543f13;
+  font-weight: 700;
+}
+
+.shop-header h2 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.shop-panel {
+  display: grid;
+  gap: 14px;
+  padding: 20px 20px 0;
+}
+
+.shop-panel h3,
+.review-options legend {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid #dbe9f5;
+  border-radius: 17px;
+  background: #f4faff;
+}
+
+.product-art {
+  display: grid;
+  flex: 0 0 64px;
+  place-items: center;
+  min-height: 64px;
+  border-radius: 14px;
+  background: #d6f3ef;
+  font-size: 35px;
+}
+
+.product-card p {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: #365772;
+}
+
+.shop-panel .button,
+.shop-actions .button {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.data-cards,
+.shop-actions,
+.review-options {
+  display: grid;
+  gap: 10px;
+}
+
+.data-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 9px 12px;
+  border: 2px solid #d1e3f2;
+  border-radius: 12px;
+  background: #f5faff;
+  color: #17375b;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-card:hover {
+  border-color: #568bc2;
+}
+
+.data-card:focus-visible {
+  outline: 3px solid #987400;
+  outline-offset: 2px;
+}
+
+.data-card[aria-pressed="true"] {
+  border-color: #bc4755;
+  background: #ffe9ec;
+  color: #802537;
+}
+
+.data-card[aria-pressed="true"]::after {
+  content: "✕" / "";
+}
+
+.data-card[data-needed][aria-pressed="true"] {
+  border-color: #268a62;
+  background: #e2f8eb;
+  color: #155e3d;
+}
+
+.data-card[data-needed][aria-pressed="true"]::after {
+  content: "✓" / "";
+}
+
+.shop-feedback,
+.shop-success {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.shop-feedback:empty,
+.shop-success:empty {
+  position: absolute;
+}
+
+.shop-actions {
+  padding: 20px;
+}
+
+.shop-success:not(:empty) {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e2f8eb;
+  color: #155e3d;
+  font-weight: 700;
+}
+
+.shop-actions .primary:disabled {
+  transform: none;
+  box-shadow: none;
+  background: #e5edf5;
+  color: #526981;
+  cursor: default;
+}
+
+.shop-actions .shop-secondary {
+  box-shadow: none;
+  background: #eaf4ff;
+  color: #174d8b;
+}
+
+.shop-actions .shop-secondary:hover {
+  background: #dceeff;
+}
+
+@media (min-width: 540px) {
+  .data-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.product-card .order-received {
+  width: fit-content;
+  margin-top: 7px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #e2f8eb;
+  color: #155e3d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.headphones {
+  position: relative;
+  width: 40px;
+  height: 34px;
+  margin-bottom: 7px;
+  border: 5px solid #2474ce;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+}
+
+.headphones::before,
+.headphones::after {
+  position: absolute;
+  bottom: -6px;
+  width: 13px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #408bef, #173c76);
+  content: "";
+}
+
+.headphones::before { left: -8px; }
+.headphones::after { right: -8px; }
+
+.review-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-options legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.review-option {
+  justify-content: flex-start;
+  font-weight: 600;
+}
+
+.review-option input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.review-option:has(input:checked) {
+  border-color: var(--blue);
+  background: #eaf4ff;
+}
+
+.review-option:focus-within {
+  outline: 3px solid #987400;
+  outline-offset: 2px;
+}
+
+.review-options:disabled .review-option {
+  cursor: default;
+}
+
+.review-feedback:not(:empty) {
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.review-feedback[data-result="correct"] {
+  background: #e2f8eb;
+  color: #155e3d;
+  font-weight: 700;
+}
+
+.review-feedback[data-result="incorrect"] {
+  background: #ffe9ec;
+  color: #802537;
+}
+
+.privacy-card {
+  min-height: 100px;
+}
+
+.privacy-card .privacy-count {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.privacy-card h4 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.privacy-answers {
+  display: grid;
+  gap: 10px;
+}
+
+.privacy-answers .privacy-answer {
+  justify-content: flex-start;
+  min-height: 64px;
+  padding: 10px 16px;
+  border: 2px solid #3175c9;
+  background: #eaf4ff;
+  color: #174d8b;
+  text-align: left;
+  box-shadow: none;
+}
+
+.privacy-answers .privacy-answer:hover {
+  border-color: #568bc2;
+  background: #dceeff;
+}
+
+.privacy-answers .privacy-answer[data-personal="false"] {
+  border-color: #ce770d;
+  background: #fff5ce;
+  color: #694508;
+}
+
+.privacy-answers .privacy-answer[data-personal="false"]:hover {
+  background: #ffebaa;
+}
+
+.privacy-category-icon {
+  position: relative;
+  flex: 0 0 42px;
+  text-align: center;
+}
+
+.person-shield span {
+  position: absolute;
+  right: -1px;
+  bottom: -4px;
+  font-size: 17px;
+}
+
+.privacy-answers .privacy-answer:disabled {
+  transform: none;
+  cursor: default;
+}
+
+.privacy-answers .privacy-answer[data-result="correct"],
+.privacy-answers .privacy-answer[data-result="correct"]:hover {
+  border-color: #268a62;
+  background: #e2f8eb;
+  color: #155e3d;
+}
+
+.privacy-answers .privacy-answer[data-result="incorrect"],
+.privacy-answers .privacy-answer[data-result="incorrect"]:hover {
+  border-color: #bc4755;
+  background: #ffe9ec;
+  color: #802537;
+}
+
+.mock-browser {
+  min-width: 0;
+  border: 1px solid #b8d6f1;
+  border-radius: 18px;
+  background: #f4faff;
+}
+
+.mock-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #c6deef;
+  border-radius: 17px 17px 0 0;
+  background: #e2effc;
+}
+
+.mock-browser-address {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fff;
+  color: #365772;
+  font-size: 16px;
+}
+
+.mock-browser-bar .mock-browser-close {
+  flex: 0 0 48px;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid #b8d6f1;
+  border-radius: 11px;
+  background: #fff;
+  color: #17375b;
+  font-size: 29px;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.mock-site {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.site-gift {
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+  border-radius: 13px;
+  background: radial-gradient(circle, #fff4ac, #ffdd74);
+  font-size: 58px;
+  line-height: 1.2;
+}
+
+.mock-site h4 {
+  margin: 2px 0 4px;
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.site-fields {
+  display: grid;
+  gap: 7px;
+}
+
+.site-field {
+  padding: 9px 11px;
+  border: 1px solid #ccdce8;
+  border-radius: 8px;
+  background: #edf2f7;
+  color: #49637a;
+  font-size: 16px;
+}
+
+.mock-site .site-claim {
+  background: #ffdf73;
+  color: #543f13;
+  box-shadow: none;
+}
+
+.mock-site .site-claim:hover {
+  background: #ffd357;
+}
+
+.mock-site .site-close,
+.mock-browser-bar .mock-browser-close:hover {
+  background: #eaf4ff;
+  color: #174d8b;
+  box-shadow: none;
+}
+
+.mock-site .site-close:hover {
+  background: #dceeff;
+}
+
+@media (min-width: 500px) {
+  .site-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.courtyard {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #c6deef;
+  border-radius: 16px;
+  background: #f4faff;
+}
+
+.courtyard figcaption {
+  padding: 12px 14px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.courtyard-picture {
+  position: relative;
+  height: clamp(132px, 35vw, 174px);
+  overflow: hidden;
+  background: linear-gradient(#203862, #6687ad 76%, #385e68 76%);
+}
+
+.courtyard-moon {
+  position: absolute;
+  top: 12%;
+  right: 15%;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff2bc;
+  box-shadow: 0 0 18px #fff2bc44;
+}
+
+.courtyard-building {
+  position: absolute;
+  bottom: 23%;
+  left: 7%;
+  width: 34%;
+  height: 59%;
+  border: 5px solid #33486c;
+  border-radius: 5px 5px 0 0;
+  background:
+    repeating-linear-gradient(0deg, #33486c 0 6px, transparent 6px 19px),
+    repeating-linear-gradient(90deg, #33486c 0 8px, #ffd98b 8px 21px);
+}
+
+.courtyard-building-small {
+  left: 38%;
+  width: 28%;
+  height: 42%;
+  border-color: #41617c;
+  background:
+    repeating-linear-gradient(0deg, #41617c 0 6px, transparent 6px 18px),
+    repeating-linear-gradient(90deg, #41617c 0 8px, #b9d9e8 8px 19px);
+}
+
+.courtyard-path {
+  position: absolute;
+  inset: 77% 0 0;
+  background: #6d849c;
+  clip-path: polygon(42% 0, 61% 0, 96% 100%, 15% 100%);
+}
+
+.courtyard-lamp {
+  position: absolute;
+  right: 18%;
+  bottom: 11%;
+  width: 25px;
+  height: 68%;
+  border-top: 6px solid #152942;
+  border-right: 6px solid #152942;
+  border-radius: 0 12px 0 0;
+  filter: drop-shadow(0 0 1px #9db8d2);
+}
+
+.courtyard-lamp::before {
+  position: absolute;
+  top: -9px;
+  left: -12px;
+  width: 24px;
+  height: 12px;
+  border: 2px solid #152942;
+  border-radius: 8px 8px 3px 3px;
+  background: #4b5c72;
+  content: "";
+}
+
+.request-site .mock-browser-bar {
+  padding: 11px 14px;
+}
+
+.request-fields {
+  display: grid;
+  min-width: 0;
+  gap: 13px;
+  margin: 14px;
+  padding: 0;
+  border: 0;
+}
+
+.request-fields > legend,
+.request-topic label {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.request-name {
+  margin: 0;
+  font-size: 17px;
+}
+
+.request-name span {
+  color: #49637a;
+}
+
+.request-topic label {
+  display: block;
+}
+
+.request-topic select {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 10px;
+  border: 2px solid #b8d6f1;
+  border-radius: 10px;
+  background: #fff;
+  color: #17375b;
+  font: inherit;
+  font-size: 18px;
+}
+
+.request-topic select:focus-visible {
+  outline: 3px solid #987400;
+  outline-offset: 2px;
+}
+
+.results-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.results-card {
+  width: min(100%, 520px);
+  overflow: hidden;
+  border: 1px solid #c6deef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px #274e701a;
+}
+
+.results-header {
+  padding: 14px 14px 11px;
+  background: radial-gradient(ellipse at 50% 40%, #fff7d3, transparent 57%),
+    linear-gradient(120deg, #dceeff, #d7f6ef);
+  text-align: center;
+}
+
+.results-header h2 {
+  margin: 0;
+  font-size: clamp(29px, 6vw, 42px);
+  line-height: 1.12;
+}
+
+.results-award {
+  position: relative;
+  display: grid;
+  height: 110px;
+  place-items: end center;
+  isolation: isolate;
+}
+
+.award-medal {
+  position: relative;
+  display: grid;
+  width: 86px;
+  height: 86px;
+  margin-bottom: 5px;
+  place-items: center;
+  border: 5px solid #e9a321;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #fff6ab, #ffd55e 55%, #ee9a17);
+  box-shadow: inset 0 0 0 2px #fff4ab, 0 4px 0 #ad6512, 0 8px 13px #9c6a324d;
+  animation: award-in .65s ease-out both;
+}
+
+.award-medal::before {
+  position: absolute;
+  z-index: -1;
+  top: -23px;
+  width: 46px;
+  height: 27px;
+  background: linear-gradient(120deg, #123e91 0 38%, #53a2ff 39% 61%, #1656b5 62%);
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%);
+  content: "";
+}
+
+.award-shield {
+  display: grid;
+  width: 41px;
+  height: 47px;
+  place-items: center;
+  background: linear-gradient(145deg, #4c9cff, #1356bd 65%, #113d8b);
+  clip-path: polygon(50% 0, 96% 17%, 90% 65%, 77% 82%, 50% 100%, 23% 82%, 10% 65%, 4% 17%);
+}
+
+.award-shield::after {
+  width: 17px;
+  height: 10px;
+  margin-top: -4px;
+  border-bottom: 3px solid #fff;
+  border-left: 3px solid #fff;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.award-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.award-confetti i {
+  position: absolute;
+  top: 52%;
+  left: 27%;
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: #eab12c;
+  opacity: 0;
+  animation: award-confetti 1s .18s ease-out both;
+}
+
+.award-confetti i:nth-child(even) { left: 73%; --drift: 19px; }
+.award-confetti i:nth-child(3n) { top: 31%; background: #1fa99f; --spin: -170deg; }
+.award-confetti i:nth-child(4n) { top: 70%; background: #3280e4; }
+.award-confetti i:nth-child(5) { left: 18%; top: 64%; background: #3280e4; }
+.award-confetti i:nth-child(6) { left: 81%; }
+.award-confetti i:nth-child(7) { left: 35%; top: 38%; }
+.award-confetti i:nth-child(8) { left: 64%; top: 25%; }
+
+.results-rank,
+.results-success,
+.results-score {
+  margin: 0;
+}
+
+.results-rank {
+  font-size: clamp(19px, 4.5vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.results-success {
+  margin-top: 4px;
+  color: #225f63;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.results-score {
+  margin-top: 5px;
+  color: #164ca0;
+  font-size: clamp(19px, 4.5vw, 24px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.results-score strong {
+  white-space: nowrap;
+}
+
+.results-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  color: #a76409;
+  font-size: 27px;
+  line-height: 1.05;
+}
+
+.results-stars span {
+  background: linear-gradient(#b87912, #df9d13 48%, #9c5c08);
+  background-clip: text;
+  color: transparent;
+  animation: award-in .36s ease-out both;
+  animation-delay: .35s;
+}
+
+.results-stars span:nth-child(2) { animation-delay: .47s; }
+.results-stars span:nth-child(3) { animation-delay: .59s; }
+.results-stars span:nth-child(4) { animation-delay: .71s; }
+.results-stars span:nth-child(5) { animation-delay: .83s; }
+
+.results-details {
+  display: grid;
+  gap: 8px;
+  padding: 13px 15px 15px;
+}
+
+.results-details h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.results-skills {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.results-skills li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 6px;
+}
+
+.results-skills span {
+  color: #147547;
+  font-weight: 800;
+}
+
+.results-instruction {
+  margin: 1px 0 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #edf5ff;
+  color: #234f78;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.results-details .button {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  box-shadow: none;
+  font-size: 19px;
+}
+
+@media (min-width: 540px) {
+  .results-details { padding-inline: 23px; }
+  .results-skills { font-size: 17px; }
+}
+
+@media (max-width: 540px) and (max-height: 680px) {
+  .app:has(.results-screen:not([hidden])) { padding-block: 8px 4px; }
+  .results-screen:not([hidden]) + footer { padding-block: 8px; }
+  .results-award { height: 97px; }
+  .award-medal { width: 76px; height: 76px; }
+  .results-details { gap: 7px; }
+}
+
+@keyframes award-in {
+  from { opacity: 0; transform: translateY(7px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes award-confetti {
+  0% { opacity: 0; transform: translateY(-13px); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--drift, -19px), 34px) rotate(var(--spin, 150deg)); }
+}
+
+.student-fields {
+  gap: 7px;
+}
+
+.student-fields label {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.student-fields input {
+  width: 100%;
+  min-height: 50px;
+  margin-bottom: 5px;
+  padding: 8px 12px;
+  border: 2px solid #b8d6f1;
+  border-radius: 11px;
+  background: #f5faff;
+  color: #17375b;
+  font: inherit;
+  font-size: 18px;
+}
+
+.student-fields input:focus-visible {
+  outline: 3px solid #987400;
+  outline-offset: 2px;
+}
+
+.student-fields p {
+  margin: 0;
+  color: #365772;
+  font-size: 16px;
+}
+
+.results-game,
+.results-student,
+.results-meta {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.results-game {
+  margin-bottom: 4px;
+  color: #225f63;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.results-student {
+  margin-top: 9px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.results-meta {
+  margin-top: 3px;
+  color: #365772;
+  font-size: 16px;
+}
+
+.results-score {
+  margin: 8px 0 5px;
+  font-size: clamp(25px, 7vw, 36px);
+}
+
+.results-score strong {
+  font-weight: 850;
+}
+
+.results-rank {
+  margin: 3px 0;
+}
+
+.results-award[data-medal="silver"] .award-medal {
+  border-color: #a5b6c9;
+  background: radial-gradient(circle at 32% 26%, #fff, #e2edf4 52%, #8b9eb4);
+  box-shadow: inset 0 0 0 2px #f5faff, 0 4px 0 #6a8197, 0 8px 13px #4c658d45;
+}
+
+.results-award[data-medal="bronze"] .award-medal {
+  border-color: #ad652c;
+  background: radial-gradient(circle at 32% 26%, #ffe4ba, #e8a065 53%, #a45222);
+  box-shadow: inset 0 0 0 2px #ffcf99, 0 4px 0 #753e24, 0 8px 13px #8a563447;
+}
+
+.results-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.results-stats div {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid #dbe9f5;
+  border-radius: 9px;
+  background: #f4faff;
+  text-align: center;
+}
+
+.results-stats dt {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.results-stats dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.results-learning summary {
+  color: #174d8b;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-learning .results-skills {
+  margin-top: 8px;
+}
+
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="welcome screen" id="welcome" aria-labelledby="welcome-title">
+      <div class="intro">
+        <p class="eyebrow">Игра-симулятор</p>
+        <h1 id="welcome-title">Секреты<br>безопасного <span>Интернета</span></h1>
+      </div>
+      <div class="illustration" role="img" aria-label="Смартфон со щитом безопасности, сообщениями и замком">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="phone">
+          <div class="phone-camera"></div>
+          <div class="phone-status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+          <div class="phone-greeting">Привет!</div>
+          <div class="phone-subtitle">Ты в безопасном пространстве</div>
+          <div class="shield"><span>✓</span></div>
+          <div class="safe-pill"><span></span> Защита включена</div>
+          <div class="phone-home"></div>
+        </div>
+        <div class="message message-back"><span></span><span></span><span></span></div>
+        <div class="message message-front"><div><b>Всё под контролем!</b><i></i></div></div>
+        <div class="lock-tile"><div class="lock-loop"></div><div class="lock-body"><span></span></div></div>
+      </div>
+      <div class="action-area">
+        <button class="button primary" id="start-button" type="button">Начать игру</button>
+      </div>
+    </section>
+    <section class="scenario screen" id="student-screen" aria-labelledby="student-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <h2 id="student-title" tabindex="-1">Заполни поля</h2>
+        </header>
+        <form id="student-form" autocomplete="off">
+          <div class="shop-panel student-fields">
+            <label for="student-surname">Фамилия</label>
+            <input id="student-surname" type="text" maxlength="60" required>
+            <label for="student-name">Имя</label>
+            <input id="student-name" type="text" maxlength="60" required>
+            <label for="student-class">Класс</label>
+            <input id="student-class" type="text" maxlength="12" required>
+          </div>
+          <div class="shop-actions">
+            <button class="button primary" type="submit">Начать игру</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="scenario screen" id="scenario" aria-labelledby="scenario-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <p class="shop-progress" aria-label="Ситуация 1 из 5">1 из 5</p>
+          <h2 id="scenario-title" tabindex="-1">Ситуация 1. Интернет-магазин</h2>
+        </header>
+
+        <div id="shop-product" class="shop-panel">
+          <article class="product-card">
+            <div class="product-art" aria-hidden="true">🎧</div>
+            <div>
+              <h3>Наушники</h3>
+              <p>1 290 ₽</p>
+            </div>
+          </article>
+          <button class="button primary" id="order-button" type="button">Оформить заказ</button>
+        </div>
+
+        <div id="shop-task" class="shop-panel" hidden>
+          <h3 id="shop-task-title" tabindex="-1">Выбери сведения, необходимые для доставки заказа</h3>
+          <p class="shop-feedback" id="shop-feedback" role="status"></p>
+          <div class="data-cards" role="group" aria-labelledby="shop-task-title">
+            <button class="data-card" type="button" aria-pressed="false" data-needed>Имя</button>
+            <button class="data-card" type="button" aria-pressed="false" data-needed>Номер телефона</button>
+            <button class="data-card" type="button" aria-pressed="false" data-needed>Адрес доставки</button>
+            <button class="data-card" type="button" aria-pressed="false">Пароль</button>
+            <button class="data-card" type="button" aria-pressed="false">Данные паспорта</button>
+            <button class="data-card" type="button" aria-pressed="false">Номер банковской карты</button>
+            <button class="data-card" type="button" aria-pressed="false">СНИЛС</button>
+          </div>
+        </div>
+
+        <div class="shop-actions">
+          <p class="shop-success" id="shop-success" role="status"></p>
+          <button class="button primary" id="shop-next-button" type="button" disabled hidden>Дальше</button>
+          <button class="button shop-secondary" id="back-button" type="button">На главный экран</button>
+        </div>
+      </div>
+    </section>
+    <section class="scenario screen" id="review-scenario" aria-labelledby="review-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <p class="shop-progress" aria-label="Ситуация 2 из 5">2 из 5</p>
+          <h2 id="review-title" tabindex="-1">Ситуация 2. Отзыв о товаре</h2>
+        </header>
+
+        <div class="shop-panel">
+          <article class="product-card">
+            <div class="product-art" aria-hidden="true"><span class="headphones"></span></div>
+            <div>
+              <h3>Беспроводные наушники</h3>
+              <p class="order-received">Заказ получен</p>
+            </div>
+          </article>
+
+          <fieldset class="review-options" id="review-options">
+            <legend>Выбери вежливый отзыв</legend>
+            <label class="data-card review-option">
+              <input type="radio" name="review" value="polite">
+              <span>Наушники хорошие. Спасибо!</span>
+            </label>
+            <label class="data-card review-option">
+              <input type="radio" name="review" value="rude">
+              <span>Ужасный магазин! Вы ничего не умеете!</span>
+            </label>
+            <label class="data-card review-option">
+              <input type="radio" name="review" value="private">
+              <span>Мой домашний адрес и номер телефона...</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="shop-actions">
+          <button class="button primary" id="review-submit" type="button" disabled>Отправить отзыв</button>
+          <p class="shop-feedback review-feedback" id="review-feedback" role="status"></p>
+          <button class="button primary" id="review-next-button" type="button" disabled>Дальше</button>
+          <button class="button shop-secondary" id="review-back-button" type="button">На главный экран</button>
+        </div>
+      </div>
+    </section>
+    <section class="scenario screen" id="privacy-scenario" aria-labelledby="privacy-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <p class="shop-progress" aria-label="Ситуация 3 из 5">3 из 5</p>
+          <h2 id="privacy-title" tabindex="-1">Ситуация 3. Персональные данные</h2>
+        </header>
+
+        <div class="shop-panel" id="privacy-task">
+          <h3>Определи, какие сведения являются персональными данными</h3>
+          <div class="product-card privacy-card">
+            <div class="product-art" id="privacy-icon" aria-hidden="true"></div>
+            <div>
+              <p class="privacy-count" id="privacy-count"></p>
+              <h4 id="privacy-card-title" tabindex="-1" aria-describedby="privacy-count"></h4>
+            </div>
+          </div>
+          <div class="privacy-answers" role="group" aria-label="Выбери вид сведений">
+            <button class="button privacy-answer" type="button" data-personal="true">
+              <span class="privacy-category-icon person-shield" aria-hidden="true">👤<span>🛡️</span></span>
+              Персональные данные
+            </button>
+            <button class="button privacy-answer" type="button" data-personal="false">
+              <span class="privacy-category-icon" aria-hidden="true">📖</span>
+              Другие сведения
+            </button>
+          </div>
+          <p class="shop-feedback review-feedback" id="privacy-feedback" role="status"></p>
+        </div>
+
+        <div class="shop-actions">
+          <p class="shop-success" id="privacy-success" role="status"></p>
+          <button class="button primary" id="privacy-next-button" type="button" disabled>Дальше</button>
+          <button class="button shop-secondary" id="privacy-back-button" type="button">На главный экран</button>
+        </div>
+      </div>
+    </section>
+    <section class="scenario screen" id="site-scenario" aria-labelledby="site-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <p class="shop-progress" aria-label="Ситуация 4 из 5">4 из 5</p>
+          <h2 id="site-title" tabindex="-1">Ситуация 4. Подозрительный сайт</h2>
+        </header>
+
+        <div class="shop-panel" id="site-task">
+          <h3>На экране появилось объявление. Как ты поступишь?</h3>
+          <section class="mock-browser" id="mock-browser" aria-labelledby="site-ad-title">
+            <div class="mock-browser-bar">
+              <span class="mock-browser-address">podarok.invalid</span>
+              <button class="button mock-browser-close" id="site-close-icon" type="button" aria-label="Закрыть сайт">×</button>
+            </div>
+            <div class="mock-site">
+              <div class="site-gift" aria-hidden="true">🎁</div>
+              <h4 id="site-ad-title">Поздравляем! Ты выиграл смартфон! Заполни анкету и получи подарок</h4>
+              <div class="site-fields" role="group" aria-label="Поля анкеты. Недоступны для ввода">
+                <div class="site-field">Фамилия и имя</div>
+                <div class="site-field">Домашний адрес</div>
+                <div class="site-field">Номер телефона</div>
+                <div class="site-field">Данные паспорта</div>
+              </div>
+              <button class="button site-claim" id="site-claim-button" type="button">Получить подарок</button>
+              <p class="shop-feedback review-feedback" id="site-warning" data-result="incorrect" role="status"></p>
+              <button class="button site-close" id="site-close-button" type="button">Закрыть сайт</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="shop-actions">
+          <p class="shop-success" id="site-success" role="status"></p>
+          <button class="button primary" id="site-next-button" type="button" disabled>Дальше</button>
+          <button class="button shop-secondary" id="site-back-button" type="button">На главный экран</button>
+        </div>
+      </div>
+    </section>
+    <section class="scenario screen" id="request-scenario" aria-labelledby="request-title" hidden>
+      <div class="shop-app">
+        <header class="shop-header">
+          <p class="shop-progress" aria-label="Ситуация 5 из 5">5 из 5</p>
+          <h2 id="request-title" tabindex="-1">Ситуация 5. Обращение в организацию</h2>
+        </header>
+
+        <div class="shop-panel">
+          <figure class="courtyard">
+            <div class="courtyard-picture" aria-hidden="true">
+              <div class="courtyard-moon"></div>
+              <div class="courtyard-building"></div>
+              <div class="courtyard-building courtyard-building-small"></div>
+              <div class="courtyard-path"></div>
+              <div class="courtyard-lamp"></div>
+            </div>
+            <figcaption>Во дворе дома не работает фонарь. Сообщи об этом управляющей компании.</figcaption>
+          </figure>
+
+          <section class="mock-browser request-site" aria-labelledby="request-site-title">
+            <header class="mock-browser-bar">
+              <h3 id="request-site-title">Управляющая компания</h3>
+            </header>
+            <fieldset class="request-fields" id="request-fields">
+              <legend>Форма обратной связи</legend>
+              <p class="request-name"><strong>Имя:</strong> Алексей <span>(вымышленное имя)</span></p>
+              <div class="request-topic">
+                <label for="request-topic">Тема обращения</label>
+                <select id="request-topic">
+                  <option value="">Выбери тему</option>
+                  <option value="lighting">Освещение двора</option>
+                  <option value="waste">Вывоз мусора</option>
+                  <option value="entrance">Ремонт подъезда</option>
+                </select>
+              </div>
+              <fieldset class="review-options">
+                <legend>Текст сообщения</legend>
+                <label class="data-card review-option">
+                  <input type="radio" name="request-message" value="repair">
+                  <span>Здравствуйте! Во дворе не работает фонарь. Просьба его починить</span>
+                </label>
+                <label class="data-card review-option">
+                  <input type="radio" name="request-message" value="rude">
+                  <span>Сколько можно ждать! Немедленно всё исправьте!</span>
+                </label>
+                <label class="data-card review-option">
+                  <input type="radio" name="request-message" value="private">
+                  <span>Здравствуйте! Хочу сообщить данные своего паспорта</span>
+                </label>
+              </fieldset>
+            </fieldset>
+          </section>
+        </div>
+
+        <div class="shop-actions">
+          <button class="button primary" id="request-submit" type="button">Отправить обращение</button>
+          <p class="shop-feedback review-feedback" id="request-feedback" role="status"></p>
+          <button class="button primary" id="request-finish" type="button" disabled>Завершить игру</button>
+          <button class="button shop-secondary" id="request-back-button" type="button">На главный экран</button>
+        </div>
+      </div>
+    </section>
+    <section class="results-screen screen" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-card">
+        <header class="results-header">
+          <p class="results-game">Секреты безопасного Интернета</p>
+          <h2 id="results-title" tabindex="-1">Результат игры</h2>
+          <p class="results-student" id="results-student"></p>
+          <p class="results-meta">Класс <strong id="results-class"></strong> <span aria-hidden="true">•</span> <span id="results-date"></span></p>
+          <p class="results-score">Баллы <strong id="results-points"></strong> из 5</p>
+          <div class="results-award" id="results-award" aria-hidden="true" hidden>
+            <div class="award-confetti">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="award-medal"><span class="award-shield"></span></div>
+          </div>
+          <p class="results-rank" id="results-reward"></p>
+          <p class="results-success" id="results-encouragement" hidden>Попробуй ещё раз, чтобы улучшить результат.</p>
+          <div class="results-stars" id="results-stars" aria-hidden="true">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </header>
+        <div class="results-details">
+          <dl class="results-stats">
+            <div><dt>Ситуаций без ошибок</dt><dd id="results-clean"></dd></div>
+            <div><dt>Всего ошибок</dt><dd id="results-errors"></dd></div>
+          </dl>
+          <p class="results-instruction">Сделай скриншот своего результата и передай учителю</p>
+          <button class="button primary" id="restart-button" type="button">Пройти ещё раз</button>
+          <details class="results-learning">
+            <summary>Теперь ты умеешь:</summary>
+            <ul class="results-skills">
+              <li><span aria-hidden="true">✓</span>Выбирать необходимые данные для заказа.</li>
+              <li><span aria-hidden="true">✓</span>Оставлять вежливые отзывы.</li>
+              <li><span aria-hidden="true">✓</span>Распознавать персональные данные.</li>
+              <li><span aria-hidden="true">✓</span>Закрывать подозрительные сайты.</li>
+              <li><span aria-hidden="true">✓</span>Заполнять формы обратной связи.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+    <footer>Информатика</footer>
+  </main>
+  <script>
+"use strict";
+
+const welcomeScreen = document.getElementById("welcome");
+const scenarioScreen = document.getElementById("scenario");
+const startButton = document.getElementById("start-button");
+const backButton = document.getElementById("back-button");
+const studentScreen = document.getElementById("student-screen");
+const studentForm = document.getElementById("student-form");
+const studentSurname = document.getElementById("student-surname");
+const studentName = document.getElementById("student-name");
+const studentClass = document.getElementById("student-class");
+const studentInputs = [studentSurname, studentName, studentClass];
+const scenarioErrors = Array(5).fill(0);
+const completedScenarios = new Set();
+let student = null;
+
+const shopProduct = document.getElementById("shop-product");
+const shopTask = document.getElementById("shop-task");
+const shopFeedback = document.getElementById("shop-feedback");
+const shopSuccess = document.getElementById("shop-success");
+const orderButton = document.getElementById("order-button");
+const shopNextButton = document.getElementById("shop-next-button");
+const dataCards = Array.from(shopTask.querySelectorAll(".data-card"));
+
+const reviewScreen = document.getElementById("review-scenario");
+const reviewOptions = document.getElementById("review-options");
+const reviewFeedback = document.getElementById("review-feedback");
+const reviewSubmit = document.getElementById("review-submit");
+const reviewNextButton = document.getElementById("review-next-button");
+
+const privacyScreen = document.getElementById("privacy-scenario");
+const privacyTask = document.getElementById("privacy-task");
+const privacyCardTitle = document.getElementById("privacy-card-title");
+const privacyIcon = document.getElementById("privacy-icon");
+const privacyCount = document.getElementById("privacy-count");
+const privacyFeedback = document.getElementById("privacy-feedback");
+const privacySuccess = document.getElementById("privacy-success");
+const privacyNextButton = document.getElementById("privacy-next-button");
+const privacyAnswers = Array.from(privacyTask.querySelectorAll(".privacy-answer"));
+
+const siteScreen = document.getElementById("site-scenario");
+const siteTask = document.getElementById("site-task");
+const siteWarning = document.getElementById("site-warning");
+const siteSuccess = document.getElementById("site-success");
+const siteNextButton = document.getElementById("site-next-button");
+const requestScreen = document.getElementById("request-scenario");
+const requestFields = document.getElementById("request-fields");
+const requestTopic = document.getElementById("request-topic");
+const requestFeedback = document.getElementById("request-feedback");
+const requestSubmit = document.getElementById("request-submit");
+const requestFinish = document.getElementById("request-finish");
+const requestMessages = Array.from(requestFields.querySelectorAll('input[type="radio"]'));
+const resultsScreen = document.getElementById("results");
+const resultsTitle = document.getElementById("results-title");
+
+const requestMessageHints = {
+  rude: "Выбери вежливое сообщение. Укажи, что сломалось, и попроси починить фонарь.",
+  private: "Данные паспорта здесь не нужны. Выбери сообщение о неработающем фонаре."
+};
+
+const privacyCards = [
+  { title: "Номер телефона", icon: "📱", personal: true },
+  { title: "Адрес проживания", icon: "🏠", personal: true },
+  { title: "Фамилия и имя", icon: "👤", personal: true },
+  { title: "Данные паспорта", icon: "🪪", personal: true },
+  { title: "Адрес электронной почты", icon: "✉️", personal: true },
+  { title: "Любимый цвет (без указания имени человека)", icon: "🎨", personal: false },
+  { title: "Название фильма", icon: "🎬", personal: false },
+  { title: "Прогноз погоды", icon: "🌤️", personal: false }
+];
+let privacyDeck = [];
+let privacyIndex = 0;
+let privacyHighlightTimer = null;
+
+const reviewMessages = {
+  polite: "Молодец! Отзыв вежливый и не содержит личных данных",
+  rude: "Этот отзыв обижает людей. Выбери вежливый вариант.",
+  private: "В отзыве нельзя публиковать домашний адрес и номер телефона."
+};
+
+function resetChoices() {
+  dataCards.forEach((card) => card.setAttribute("aria-pressed", "false"));
+  shopFeedback.textContent = "";
+  shopSuccess.textContent = "";
+  shopNextButton.disabled = true;
+  shopNextButton.hidden = true;
+}
+
+function openTask() {
+  resetChoices();
+  shopProduct.hidden = true;
+  shopTask.hidden = false;
+  shopNextButton.hidden = false;
+  document.getElementById("shop-task-title").focus();
+}
+
+function resetShop() {
+  resetChoices();
+  shopProduct.hidden = false;
+  shopTask.hidden = true;
+}
+
+startButton.addEventListener("click", () => {
+  welcomeScreen.hidden = true;
+  studentScreen.hidden = false;
+  document.getElementById("student-title").focus();
+  window.scrollTo(0, 0);
+});
+
+studentInputs.forEach((input) => {
+  input.addEventListener("input", () => input.setCustomValidity(""));
+});
+
+studentForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const [surname, name, className] = studentInputs.map((input) => input.value.trim());
+  studentSurname.setCustomValidity(surname ? "" : "Введи фамилию.");
+  studentName.setCustomValidity(name ? "" : "Введи имя.");
+  studentClass.setCustomValidity(/^[А-Яа-яЁёA-Za-z0-9]+$/.test(className)
+    ? "" : "Введи класс русскими или латинскими буквами и цифрами, например 7А.");
+  if (!studentForm.reportValidity()) return;
+
+  student = { surname, name, className };
+  resetShop();
+  studentScreen.hidden = true;
+  scenarioScreen.hidden = false;
+  document.getElementById("scenario-title").focus();
+  window.scrollTo(0, 0);
+});
+
+function showWelcome() {
+  window.clearTimeout(privacyHighlightTimer);
+  privacyHighlightTimer = null;
+  studentScreen.hidden = true;
+  scenarioScreen.hidden = true;
+  reviewScreen.hidden = true;
+  privacyScreen.hidden = true;
+  siteScreen.hidden = true;
+  requestScreen.hidden = true;
+  resultsScreen.hidden = true;
+  welcomeScreen.hidden = false;
+  startButton.focus();
+  window.scrollTo(0, 0);
+}
+
+backButton.addEventListener("click", showWelcome);
+document.getElementById("review-back-button").addEventListener("click", showWelcome);
+document.getElementById("privacy-back-button").addEventListener("click", showWelcome);
+document.getElementById("site-back-button").addEventListener("click", showWelcome);
+document.getElementById("request-back-button").addEventListener("click", showWelcome);
+orderButton.addEventListener("click", openTask);
+
+dataCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const selected = card.getAttribute("aria-pressed") === "false";
+    card.setAttribute("aria-pressed", String(selected));
+
+    if (!selected) {
+      shopFeedback.textContent = "Выбор снят.";
+    } else {
+      if (!card.hasAttribute("data-needed")) scenarioErrors[0]++;
+      shopFeedback.textContent = card.hasAttribute("data-needed")
+        ? "Это нужно для доставки."
+        : "Это лишняя или опасная информация.";
+    }
+
+    const complete = dataCards.every((choice) =>
+      (choice.getAttribute("aria-pressed") === "true") === choice.hasAttribute("data-needed")
+    );
+    shopNextButton.disabled = !complete;
+    shopSuccess.textContent = complete
+      ? "Молодец! Для доставки нужны только необходимые сведения."
+      : "";
+  });
+});
+
+function resetReview() {
+  reviewOptions.querySelectorAll("input").forEach((option) => { option.checked = false; });
+  reviewOptions.disabled = false;
+  reviewSubmit.disabled = true;
+  reviewNextButton.disabled = true;
+  reviewFeedback.textContent = "";
+}
+
+shopNextButton.addEventListener("click", () => {
+  completedScenarios.add(1);
+  resetReview();
+  scenarioScreen.hidden = true;
+  reviewScreen.hidden = false;
+  document.getElementById("review-title").focus();
+  window.scrollTo(0, 0);
+});
+
+reviewOptions.addEventListener("change", () => {
+  reviewFeedback.textContent = "";
+  reviewSubmit.disabled = false;
+});
+
+reviewSubmit.addEventListener("click", () => {
+  const selectedReview = reviewOptions.querySelector("input:checked");
+  if (!selectedReview) return;
+
+  const correct = selectedReview.value === "polite";
+  if (!correct) scenarioErrors[1]++;
+  reviewFeedback.dataset.result = correct ? "correct" : "incorrect";
+  reviewFeedback.textContent = reviewMessages[selectedReview.value];
+  reviewNextButton.disabled = !correct;
+  if (correct) {
+    reviewOptions.disabled = true;
+    reviewNextButton.focus();
+    reviewSubmit.disabled = true;
+  }
+});
+
+function resetPrivacyAnswers() {
+  privacyFeedback.textContent = "";
+  privacyNextButton.disabled = true;
+  privacyAnswers.forEach((answer) => {
+    answer.disabled = false;
+    delete answer.dataset.result;
+  });
+}
+
+function showPrivacyCard() {
+  const card = privacyDeck[privacyIndex];
+  privacyCardTitle.textContent = card.title;
+  privacyIcon.textContent = card.icon;
+  privacyCount.textContent = `Карточка ${privacyIndex + 1} из ${privacyDeck.length}`;
+  resetPrivacyAnswers();
+}
+
+function resetPrivacy() {
+  privacyDeck = [];
+  privacyIndex = 0;
+  privacyCardTitle.textContent = "";
+  privacyIcon.textContent = "";
+  privacyCount.textContent = "";
+  resetPrivacyAnswers();
+  privacySuccess.textContent = "";
+}
+
+reviewNextButton.addEventListener("click", () => {
+  completedScenarios.add(2);
+  resetPrivacy();
+  privacyDeck = [...privacyCards];
+  for (let i = privacyDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [privacyDeck[i], privacyDeck[j]] = [privacyDeck[j], privacyDeck[i]];
+  }
+  showPrivacyCard();
+  reviewScreen.hidden = true;
+  privacyScreen.hidden = false;
+  document.getElementById("privacy-title").focus();
+  window.scrollTo(0, 0);
+});
+
+privacyAnswers.forEach((answer) => {
+  answer.addEventListener("click", () => {
+    window.clearTimeout(privacyHighlightTimer);
+    privacyHighlightTimer = null;
+    const correct = (answer.dataset.personal === "true") === privacyDeck[privacyIndex].personal;
+    const result = correct ? "correct" : "incorrect";
+    privacyAnswers.forEach((option) => { delete option.dataset.result; });
+    answer.dataset.result = result;
+    privacyFeedback.dataset.result = result;
+    privacyFeedback.textContent = correct ? "Правильно!" : "Попробуй выбрать другой ответ.";
+    if (!correct) {
+      scenarioErrors[2]++;
+      privacyHighlightTimer = window.setTimeout(() => {
+        delete answer.dataset.result;
+        privacyHighlightTimer = null;
+      }, 1200);
+      return;
+    }
+
+    privacyAnswers.forEach((option) => { option.disabled = true; });
+    if (privacyIndex === privacyDeck.length - 1) {
+      privacySuccess.textContent = "Молодец! Ты умеешь определять персональные данные";
+    }
+    privacyNextButton.disabled = false;
+    privacyNextButton.focus({ preventScroll: true });
+  });
+});
+
+function resetSite() {
+  siteTask.hidden = false;
+  siteWarning.textContent = "";
+  siteSuccess.textContent = "";
+  siteNextButton.disabled = true;
+}
+
+privacyNextButton.addEventListener("click", () => {
+  if (privacyScreen.hidden || privacyNextButton.disabled) return;
+
+  if (privacyIndex < privacyDeck.length - 1) {
+    privacyIndex++;
+    showPrivacyCard();
+    privacyCardTitle.focus();
+    return;
+  }
+
+  completedScenarios.add(3);
+  resetSite();
+  privacyScreen.hidden = true;
+  siteScreen.hidden = false;
+  document.getElementById("site-title").focus();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("site-claim-button").addEventListener("click", () => {
+  scenarioErrors[3]++;
+  siteWarning.textContent = "Осторожно! Незнакомый сайт просит личные данные. Попробуй ещё раз";
+  siteWarning.scrollIntoView({ block: "nearest" });
+});
+
+function closeSite() {
+  siteTask.hidden = true;
+  siteSuccess.textContent = "Правильно! Не оставляй личные данные на незнакомых сайтах. Если сомневаешься, спроси взрослого";
+  siteNextButton.disabled = false;
+  siteNextButton.focus();
+}
+
+document.getElementById("site-close-button").addEventListener("click", closeSite);
+document.getElementById("site-close-icon").addEventListener("click", closeSite);
+
+function resetRequest() {
+  requestTopic.value = "";
+  requestMessages.forEach((option) => { option.checked = false; });
+  requestFields.disabled = false;
+  requestSubmit.disabled = false;
+  requestFinish.disabled = true;
+  requestFeedback.textContent = "";
+}
+
+siteNextButton.addEventListener("click", () => {
+  completedScenarios.add(4);
+  resetRequest();
+  siteScreen.hidden = true;
+  requestScreen.hidden = false;
+  document.getElementById("request-title").focus();
+  window.scrollTo(0, 0);
+});
+
+requestFields.addEventListener("change", () => {
+  requestFeedback.textContent = "";
+});
+
+requestSubmit.addEventListener("click", () => {
+  const selectedMessage = requestMessages.find((option) => option.checked);
+  const hints = [];
+  if (requestTopic.value !== "lighting") {
+    hints.push("Фонарь освещает двор. Выбери тему «Освещение двора».");
+  }
+  if (!selectedMessage) {
+    hints.push("Выбери сообщение о том, что во дворе не работает фонарь.");
+  } else if (selectedMessage.value !== "repair") {
+    hints.push(requestMessageHints[selectedMessage.value]);
+  }
+
+  if (hints.length) {
+    scenarioErrors[4]++;
+    requestFeedback.dataset.result = "incorrect";
+    requestFeedback.textContent = hints.join(" ");
+    requestFeedback.scrollIntoView({ block: "nearest" });
+    return;
+  }
+
+  requestFeedback.dataset.result = "correct";
+  requestFeedback.textContent = "Обращение отправлено! Ты правильно заполнил форму";
+  requestFields.disabled = true;
+  requestFinish.disabled = false;
+  requestFinish.focus();
+  requestSubmit.disabled = true;
+});
+
+function renderResults() {
+  const points = scenarioErrors.filter((errors) => errors === 0).length;
+  const totalErrors = scenarioErrors.reduce((total, errors) => total + errors, 0);
+  const medals = {
+    3: { label: "Бронзовая медаль", color: "bronze" },
+    4: { label: "Серебряная медаль", color: "silver" },
+    5: { label: "Золотая медаль", color: "gold" }
+  };
+  const medal = medals[points];
+  const award = document.getElementById("results-award");
+  const stars = document.getElementById("results-stars");
+
+  document.getElementById("results-student").textContent = `${student.surname} ${student.name}`;
+  document.getElementById("results-class").textContent = student.className;
+  document.getElementById("results-date").textContent = new Intl.DateTimeFormat("ru-RU").format(new Date());
+  document.getElementById("results-points").textContent = points;
+  document.getElementById("results-clean").textContent = points;
+  document.getElementById("results-errors").textContent = totalErrors;
+  document.getElementById("results-reward").textContent = medal ? medal.label : "Молодец! Все задания пройдены.";
+  document.getElementById("results-encouragement").hidden = Boolean(medal);
+  award.hidden = !medal;
+  award.dataset.medal = medal ? medal.color : "";
+  stars.hidden = points === 0;
+  Array.from(stars.children).forEach((star, index) => { star.hidden = index >= points; });
+}
+
+requestFinish.addEventListener("click", () => {
+  if (requestScreen.hidden || requestFinish.disabled || !student) return;
+  completedScenarios.add(5);
+  if (completedScenarios.size !== scenarioErrors.length) return;
+
+  renderResults();
+  requestScreen.hidden = true;
+  resultsScreen.hidden = false;
+  resultsTitle.focus();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("restart-button").addEventListener("click", () => {
+  scenarioErrors.fill(0);
+  completedScenarios.clear();
+  resultsScreen.querySelector("details").open = false;
+  resetShop();
+  resetReview();
+  resetPrivacy();
+  resetSite();
+  resetRequest();
+  showWelcome();
+});
+
+  </script>
+</body>
+</html>
