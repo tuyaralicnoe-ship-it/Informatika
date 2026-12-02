@@ -241,9 +241,9 @@ const IMG={"star":"data:image/webp;base64,UklGRjiwAABXRUJQVlA4WAoAAAAQAAAAewEAWg
 
 const STAGES = [
  {id:'lights',order:1, short:'Цех огней',title:'Зажги огни фабрики',intro:'Найди нужные буквы на клавиатуре.',kind:'letter',reward:'star',tasks:['А','О','М','К','С','Ш','Ё'].map(key=>({key}))},
- {id:'toys',order:2,short:'Цех игрушек',title:'Мастерская игрушек',intro:'Посмотри на картинку. Нажми первую букву слова.',kind:'first',reward:'ornament',tasks:[{word:'ШАР',img:'ornament'},{word:'САНИ',img:'sleigh'},{word:'ЁЛКА',img:'tree'},{word:'РОБОТ',img:'robot'},{word:'ЗВЕЗДА',img:'star'},{word:'ПОДАРОК',img:'gift_without_bow'}]},
- {id:'wrapping',order:3,short:'Упаковка',title:'Упаковочная мастерская',intro:'Напечатай слово по образцу.',kind:'word',reward:'crystal',tasks:[{word:'ШАР',img:'ornament'},{word:'САНИ',img:'sleigh'},{word:'ЁЛКА',img:'tree'},{word:'СНЕГ',img:'snowman'},{word:'РОБОТ',img:'robot'},{word:'ЗИМА',img:'tree'}]},
- {id:'final',order:4,short:'Главный заказ',title:'Главный подарок',intro:'Напечатай секретное слово, чтобы открыть подарок.',kind:'final',reward:'medal',tasks:[{word:'ПОДАРОК',img:'gift_without_bow'}]}
+ {id:'toys',order:2,short:'Цех игрушек',title:'Мастерская игрушек',intro:'Посмотри на картинку. Найди первую букву слова. Нажми её на клавиатуре.',kind:'first',reward:'ornament',tasks:[{word:'ШАР',img:'ornament'},{word:'САНИ',img:'sleigh'},{word:'ЁЛКА',img:'tree'},{word:'РОБОТ',img:'robot'},{word:'ЗВЕЗДА',img:'star'},{word:'ПОДАРОК',img:'gift_without_bow'}]},
+ {id:'wrapping',order:3,short:'Упаковка',title:'Упаковочная мастерская',intro:'Напечатай слово по образцу. Нажимай буквы на клавиатуре.',kind:'word',reward:'crystal',tasks:[{word:'ШАР',img:'ornament'},{word:'САНИ',img:'sleigh'},{word:'ЁЛКА',img:'tree'},{word:'СНЕГ',img:'snowman'},{word:'РОБОТ',img:'robot'},{word:'ЗИМА',img:'tree'}]},
+ {id:'final',order:4,short:'Главный заказ',title:'Главный подарок',intro:'Напечатай секретное слово на клавиатуре, чтобы открыть подарок.',kind:'final',reward:'medal',tasks:[{word:'ПОДАРОК',img:'gift_without_bow'}]}
 ];
 const TOTAL = STAGES.reduce((n,s)=>n+s.tasks.length,0);
 const ROWS = ['ЙЦУКЕНГШЩЗХЪ','ФЫВАПРОЛДЖЭ','ЯЧСМИТЬБЮ'];
