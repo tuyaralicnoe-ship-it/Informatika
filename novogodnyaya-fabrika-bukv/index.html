@@ -219,6 +219,19 @@ body:has(.focus-game) .scene-bg{filter:brightness(.7);}
  .focus-game .task-bottom .status-note{flex-basis:100%}
  .focus-game .task-bottom>div{width:100%;justify-content:flex-end}
 }
+
+/* Диплом как сохраняемое изображение вместо окна принтера */
+.diploma-modal{position:fixed;inset:0;z-index:3000;background:rgba(5,20,45,.90);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto;overscroll-behavior:contain}
+.diploma-modal-panel{max-height:calc(100dvh - 20px);width:min(540px,100%);background:#fffaf0;border:3px solid #f6d586;border-radius:20px;box-shadow:0 12px 45px #06183280;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;overflow-y:auto;color:#173b74}
+.diploma-modal-panel h2{font-size:clamp(18px,4.5vw,25px);line-height:1.15;text-align:center;margin:0;color:#163f78}
+.diploma-modal-panel p{font-size:clamp(12px,3vw,14px);line-height:1.25;color:#516684;margin:0;text-align:center}
+.diploma-img-wrap{width:100%;display:flex;align-items:center;justify-content:center;min-height:0;flex:1}
+.diploma-img-wrap img{display:block;width:auto;max-width:100%;height:auto;max-height:min(65dvh,690px);object-fit:contain;touch-action:auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;border:2px solid #dfb55d;border-radius:9px;box-shadow:0 5px 16px #132a4d33}
+.diploma-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:100%}
+.diploma-controls button{border:0;border-radius:12px;font-size:clamp(13px,3.8vw,16px);font-weight:900;padding:12px 14px;min-height:46px;color:white;background:#0878b9;cursor:pointer}
+.diploma-controls .primary{background:#1b975b}.diploma-controls .secondary{background:#516889}
+.diploma-close-top{position:absolute;right:13px;top:10px;border:0;border-radius:50%;width:32px;height:32px;background:#ddecfb;color:#113e6a;font-weight:900;font-size:22px;cursor:pointer}
+@media (max-width:580px){.diploma-modal{align-items:flex-start;padding:6px}.diploma-modal-panel{max-height:calc(100dvh - 12px);padding:10px;border-width:2px;gap:7px}.diploma-img-wrap img{max-height:63dvh}.diploma-controls button{min-height:43px;padding:10px 12px}.diploma-modal-panel p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -242,9 +255,8 @@ function asset(name){return IMG[name]||''}
 function changeBg(name){return `<div class="scene-bg" style="background-image:url('${asset(name)}')"></div>`}
 function header(){const st=STAGES[state.stageIndex]||STAGES[0];return `<header class="header"><div class="brand"><div class="brand-icon">🎄</div><div><div class="brand-main">НОВОГОДНЯЯ ФАБРИКА БУКВ</div><div class="brand-sub">Помоги роботу изготовить подарки!</div></div></div><div class="hud"><span class="hud-pill">⭐ <span id="score-count">${state.score}</span> / ${TOTAL}</span><button class="icon-btn" type="button" title="Включить или выключить звук" aria-label="Включить или выключить звук" data-action="mute">${state.mute?'🔇':'🔊'}</button></div></header>`}
 function snowflakes(){let s='<div class="snowfall" aria-hidden="true">';for(let i=0;i<16;i++){let x=(i*67+11)%98,d=(i*3.1)%18,fs=9+(i*7)%12;s+=`<span class="snowflake" style="left:${x}%;animation-delay:-${d}s;animation-duration:${14+i%8*2}s;font-size:${fs}px">✦</span>`}return s+'</div>'}
-function fullPage(children,bg='factory_background_alt'){app.innerHTML=`${changeBg(bg)}${(state.mode==='intro'||state.mode==='break'||state.mode==='win')?snowflakes():''}<main class="game-wrap">${children}</main><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="particles" class="particles"></div>${diplomaHtml()}`}
-function diplomaHtml(){return `<div class="print-diploma"><h1>🎄 Новогодняя фабрика букв 🎄</h1><h2>ДИПЛОМ</h2><p>Награждается</p><h2>${esc(state.player||'Юный помощник')}</h2><p>за успешное прохождение всех четырёх цехов<br>и помощь в изготовлении новогодних подарков!</p><p>⭐ ${TOTAL} заданий выполнено ⭐</p></div>`}
-function intro(){state.mode='intro';fullPage(`<section class="intro-layout"><div class="intro-card"><div style="font-size:28px">🎁 ✨ 🎄</div><h1 class="intro-title">НОВОГОДНЯЯ<br><span>ФАБРИКА БУКВ</span></h1><p>Ой! Волшебная фабрика подарков остановилась.<br>Помоги роботу её запустить!</p><div class="intro-facts">⌨️ Ищи буквы &nbsp; ✨ Печатай слова &nbsp; 🎁 Получай призы</div><label class="name-label" for="player">Твоё имя (можно пропустить)</label><input id="player" maxlength="25" class="name-input" autocomplete="off" placeholder="Например, Саша" value="${esc(state.player)}"><button type="button" class="btn btn-primary intro-start" data-action="start">▶ НАЧАТЬ ИГРУ</button><p style="font-size:13px;color:#486787;margin-bottom:1px">Можно играть на клавиатуре ноутбука<br>или нажимать буквы на экране.</p></div></section>`,'start_background')}
+function fullPage(children,bg='factory_background_alt'){app.innerHTML=`${changeBg(bg)}${(state.mode==='intro'||state.mode==='break'||state.mode==='win')?snowflakes():''}<main class="game-wrap">${children}</main><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="particles" class="particles"></div>`}
+function intro(){closeDiploma();state.mode='intro';fullPage(`<section class="intro-layout"><div class="intro-card"><div style="font-size:28px">🎁 ✨ 🎄</div><h1 class="intro-title">НОВОГОДНЯЯ<br><span>ФАБРИКА БУКВ</span></h1><p>Ой! Волшебная фабрика подарков остановилась.<br>Помоги роботу её запустить!</p><div class="intro-facts">⌨️ Ищи буквы &nbsp; ✨ Печатай слова &nbsp; 🎁 Получай призы</div><label class="name-label" for="player">Твоё имя (можно пропустить)</label><input id="player" maxlength="25" class="name-input" autocomplete="off" placeholder="Например, Саша" value="${esc(state.player)}"><button type="button" class="btn btn-primary intro-start" data-action="start">▶ НАЧАТЬ ИГРУ</button><p style="font-size:13px;color:#486787;margin-bottom:1px">Можно играть на клавиатуре ноутбука<br>или нажимать буквы на экране.</p></div></section>`,'start_background')}
 function speechText(){if(state.mode==='tutorial')return 'Сначала потренируемся. Найди букву А и нажми на неё.';let s=STAGES[state.stageIndex],task=s.tasks[state.taskIndex];if(s.kind==='letter')return 'Найди букву '+task.key;if(s.kind==='first')return 'Первая буква слова '+task.word+'. Нажми её на клавиатуре.';if(s.kind==='word')return 'Напечатай слово '+task.word+' по образцу.';return 'Напечатай слово ПОДАРОК. Это главный заказ.'}
 function speak(){if(!('speechSynthesis' in window)){status('Текст задания написан на экране.','');return}window.speechSynthesis.cancel();let utter=new SpeechSynthesisUtterance(speechText());utter.lang='ru-RU';utter.rate=.85;utter.pitch=1.03;let voices=window.speechSynthesis.getVoices();let ru=voices.find(v=>v.lang.toLowerCase().startsWith('ru'));if(ru)utter.voice=ru;window.speechSynthesis.speak(utter)}
 function ensureAudio(){if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(audio.state==='suspended')audio.resume().catch(()=>{});return audio}
@@ -284,7 +296,104 @@ function tutorial(){state.mode='tutorial';state.stageIndex=0;state.taskIndex=0;s
 function startStage(i){state.mode='playing';state.stageIndex=i;state.taskIndex=0;state.typed='';state.errors=0;state.helped=false;state.locked=false;renderGame()}
 function setupNext(){state.typed='';state.errors=0;state.helped=false;state.locked=false;renderGame()}
 function celebrateStage(){state.mode='break';state.locked=false;state.doneStage=state.stageIndex;let s=STAGES[state.stageIndex];let img=s.reward;let copy=['Все огоньки горят! Фабрика ожила!','Игрушки собраны! Конвейер работает!','Подарки упакованы! Остался главный заказ!'][state.stageIndex]||'Молодец!';fullPage(`<section class="celebrate-layout"><div class="celebrate-card"><div style="font-size:24px;margin-top:12px">✨ ЦЕХ ${s.order} ГОТОВ ✨</div><img class="celebrate-img" src="${asset(img)}" alt="Награда"><h2 class="celebrate-head">ОТЛИЧНАЯ РАБОТА!</h2><p>${copy}</p><p class="celebrate-text">⭐ Ты собрал ${state.score} звёзд!</p><button class="btn btn-primary" type="button" data-action="nextStage">ДАЛЬШЕ В СЛЕДУЮЩИЙ ЦЕХ ➜</button></div></section>`,'factory_background_alt');celebrateTone();burst('🎉',22)}
-function win(){state.mode='win';state.locked=false;fullPage(`<section class="victory-layout"><div class="victory-card"><div style="margin-top:12px;font-size:28px">🎄 🎉 🎁</div><h1 class="victory-title">ФАБРИКА СПАСЕНА!</h1><img class="victory-medal" src="${asset('medal')}" alt="Золотая новогодняя медаль"><p>Поздравляем, <strong>${esc(state.player||'помощник')}</strong>!<br>Ты изготовил все подарки!</p><div class="victory-stat">🌟 Выполнено ${TOTAL} заданий · 4 цеха</div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-primary" type="button" data-action="restart">↻ ИГРАТЬ ЕЩЁ</button><button class="btn btn-blue" type="button" data-action="print">🏅 ДИПЛОМ</button></div></div></section>`,'victory_background');celebrateTone();burst('🎁',32)}
+
+// Картинка диплома генерируется на устройстве ученика как PNG, без сервера и печати.
+let diplomaObjectUrl=null;
+function roundedBox(ctx,x,y,w,h,r,fill,stroke,width=0){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+}
+function fitText(ctx,text,maxWidth,initial=76,min=36,weight='bold'){
+  let fs=initial;
+  for(;fs>min;fs-=2){ctx.font=`${weight} ${fs}px Arial, sans-serif`;if(ctx.measureText(text).width<=maxWidth)break;}
+  ctx.font=`${weight} ${fs}px Arial, sans-serif`;return fs;
+}
+function diplomaSnowflake(ctx,x,y,size,opacity=.7){
+  ctx.save();ctx.translate(x,y);ctx.strokeStyle=`rgba(255,255,255,${opacity})`;ctx.lineWidth=3.5;ctx.lineCap='round';
+  for(let i=0;i<6;i++){
+    ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(0,size);ctx.stroke();
+  }
+  ctx.restore();
+}
+function diplomaStar(ctx,x,y,R=12,color='#ffe587'){
+  ctx.save();ctx.translate(x,y);ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5;let r=i%2?R*.46:R;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();
+}
+function diplomaAssetImage(name){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=asset(name);if(img.complete&&img.naturalWidth)resolve(img);});}
+async function makeDiplomaPng(){
+  const W=1080,H=1512;
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const ctx=c.getContext('2d');if(!ctx)throw new Error('Нет поддержки Canvas');
+  const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#08356f');bg.addColorStop(.52,'#0c5695');bg.addColorStop(1,'#0a285e');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const rnd=(i)=>((i*97+53)%1000)/1000;
+  for(let i=0;i<80;i++){const x=20+rnd(i*3)*1040, y=18+rnd(i*5+19)*1470;diplomaStar(ctx,x,y,3+i%5,i%3?'#d8f6ff':'#ffeba0');}
+  [[89,165,27],[951,182,32],[86,1326,25],[955,1312,28],[140,731,19],[932,760,19]].forEach(v=>diplomaSnowflake(ctx,...v));
+  // Белая наградная карточка: все тексты и имя создаются программно, не растрированы заранее.
+  ctx.shadowColor='rgba(0,10,42,.35)';ctx.shadowBlur=42;ctx.shadowOffsetY=18;
+  roundedBox(ctx,80,170,920,1156,42,'#fff9e9');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  roundedBox(ctx,98,188,884,1120,34,null,'#d7ad4c',10);
+  roundedBox(ctx,114,204,852,1088,29,null,'#f3d9a1',3);
+  const ribbon=ctx.createLinearGradient(0,238,0,390);ribbon.addColorStop(0,'#136caa');ribbon.addColorStop(1,'#073b78');roundedBox(ctx,131,232,818,174,25,ribbon);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#ffffff';ctx.font='bold 46px Arial, sans-serif';ctx.fillText('НОВОГОДНЯЯ',540,292);
+  ctx.font='bold 46px Arial, sans-serif';ctx.fillText('ФАБРИКА БУКВ',540,358);
+  ctx.fillStyle='#bd273d';ctx.font='bold 104px Arial, sans-serif';ctx.fillText('ДИПЛОМ',540,504);
+  ctx.fillStyle='#8c6b37';ctx.font='bold 33px Arial, sans-serif';ctx.fillText('НАГРАЖДАЕТСЯ',540,607);
+  const p=(state.player||'Юный помощник').trim()||'Юный помощник';
+  ctx.fillStyle='#133b73';fitText(ctx,p,770,78,40);ctx.fillText(p,540,705);
+  ctx.strokeStyle='#e2bf7b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(198,760);ctx.lineTo(882,760);ctx.stroke();
+  ctx.fillStyle='#114d84';ctx.font='bold 39px Arial, sans-serif';ctx.fillText('ПОМОЩНИК НОВОГОДНЕЙ',540,835);
+  ctx.fillText('ФАБРИКИ БУКВ',540,889);
+  ctx.fillStyle='#334d70';ctx.font='35px Arial, sans-serif';ctx.fillText('Ты нашёл буквы и напечатал слова,',540,982);ctx.fillText('помог изготовить все подарки!',540,1033);
+  const [medal,star,tree,gift]=await Promise.all(['medal','star','tree','gift_open'].map(diplomaAssetImage));
+  const place=(img,x,y,w,h)=>{if(img){ctx.drawImage(img,x,y,w,h);}};
+  place(medal,449,1076,182,224);place(star,206,1135,124,111);place(gift,738,1103,116,169);
+  place(tree,123,1280,99,124);
+  ctx.fillStyle='#ffffff';ctx.font='bold 38px Arial, sans-serif';ctx.fillText('4 ЦЕХА · '+TOTAL+' ЗАДАНИЙ',540,1410);
+  ctx.fillStyle='#d5efff';ctx.font='26px Arial, sans-serif';ctx.fillText('Декабрь 2026',540,1464);
+  return await new Promise((resolve,reject)=>{
+    try{c.toBlob(blob=>blob?resolve(blob):reject(new Error('Не удалось создать PNG')),'image/png');}
+    catch(e){reject(e)}
+  });
+}
+async function openDiploma(){
+  if(state.mode!=='win')return;
+  document.getElementById('diploma-view')?.remove();
+  const modal=document.createElement('div');modal.id='diploma-view';modal.className='diploma-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Диплом');
+  modal.innerHTML='<div class="diploma-modal-panel"><h2>🎄 Твой диплом готовится...</h2><p>Картинка для сохранения на телефон</p></div>';
+  document.body.appendChild(modal);
+  try{
+    const blob=await makeDiplomaPng();
+    if(!modal.isConnected)return;
+    if(diplomaObjectUrl)URL.revokeObjectURL(diplomaObjectUrl);
+    diplomaObjectUrl=URL.createObjectURL(blob);
+    const name=String(state.player||'ученик').trim().replace(/[^а-яА-ЯёЁa-zA-Z0-9 _-]/g,'').replace(/\s+/g,'_').slice(0,38)||'ученик';
+    const filename=`Диплом_фабрика_букв_${name}.png`;
+    modal.innerHTML=`<div class="diploma-modal-panel">
+      <h2>🏅 Твой новогодний диплом!</h2>
+      <p>Нажми «Сохранить» или удерживай картинку пальцем.</p>
+      <div class="diploma-img-wrap"><img id="diploma-preview" alt="Диплом помощника новогодней фабрики букв"></div>
+      <div class="diploma-controls"><button class="primary" id="diploma-download" type="button">⬇ СОХРАНИТЬ PNG</button><button id="diploma-share" type="button" hidden>↗ ПОДЕЛИТЬСЯ</button><button class="secondary" id="diploma-close" type="button">ЗАКРЫТЬ</button></div>
+      <p>Если файл не скачивается, нажми и удерживай картинку или сделай снимок экрана.</p>
+    </div>`;
+    const img=modal.querySelector('#diploma-preview');img.src=diplomaObjectUrl;
+    modal.querySelector('#diploma-download').addEventListener('click',()=>{
+      const a=document.createElement('a');a.href=diplomaObjectUrl;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+    });
+    const share=modal.querySelector('#diploma-share');
+    const file=new File([blob],filename,{type:'image/png'});
+    if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+      share.hidden=false;share.addEventListener('click',async()=>{
+        try{await navigator.share({files:[file],title:'Мой диплом'});}catch(e){if(e.name!=='AbortError')modal.querySelector('p:last-child').textContent='Если отправка не удалась, нажми «Сохранить PNG».';}
+      });
+    }
+    modal.querySelector('#diploma-close').addEventListener('click',closeDiploma);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeDiploma()});
+  }catch(e){modal.innerHTML='<div class="diploma-modal-panel"><h2>Не удалось создать картинку</h2><p>Попробуй ещё раз.</p><div class="diploma-controls"><button class="secondary" type="button" id="diploma-close">ЗАКРЫТЬ</button></div></div>';modal.querySelector('#diploma-close').addEventListener('click',closeDiploma);}
+}
+function closeDiploma(){document.getElementById('diploma-view')?.remove();if(diplomaObjectUrl){URL.revokeObjectURL(diplomaObjectUrl);diplomaObjectUrl=null;}}
+
+function win(){state.mode='win';state.locked=false;fullPage(`<section class="victory-layout"><div class="victory-card"><div style="margin-top:12px;font-size:28px">🎄 🎉 🎁</div><h1 class="victory-title">ФАБРИКА СПАСЕНА!</h1><img class="victory-medal" src="${asset('medal')}" alt="Золотая новогодняя медаль"><p>Поздравляем, <strong>${esc(state.player||'помощник')}</strong>!<br>Ты изготовил все подарки!</p><div class="victory-stat">🌟 Выполнено ${TOTAL} заданий · 4 цеха</div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-primary" type="button" data-action="restart">↻ ИГРАТЬ ЕЩЁ</button><button class="btn btn-blue" type="button" data-action="diploma">🏅 ПОСМОТРЕТЬ ДИПЛОМ</button></div></div></section>`,'victory_background');celebrateTone();burst('🎁',32)}
 function complete(){state.locked=true;state.score++;document.getElementById('score-count').textContent=String(state.score);successTone();toast(['УРА! ⭐','МОЛОДЕЦ! 🎁','ОТЛИЧНО! ✨','ПОЛУЧИ ЗВЕЗДУ! 🌟'][state.score%4]);burst('⭐',9);let t=document.getElementById('task-object');if(t)t.classList.add('shake');let gl=document.getElementById('belt-gift');if(gl)gl.style.animation='present-sway .18s 3';let fill=document.getElementById('level-fill');let s=STAGES[state.stageIndex];if(fill)fill.style.width=`${(state.taskIndex+1)/s.tasks.length*100}%`;
 nextTimeout=setTimeout(()=>{if(state.taskIndex>=s.tasks.length-1){if(state.stageIndex===STAGES.length-1)win();else celebrateStage()}else{state.taskIndex++;setupNext()}},(s.kind==='first'||s.kind==='letter')?1800:1400)}
 function wrong(isEnglish=false){state.errors++;wrongTone();status(isEnglish?'Переключи клавиатуру на русский или нажимай буквы на экране.':'Попробуй ещё! Ты справишься 😊','error');let obj=document.getElementById('task-object');if(obj){obj.classList.remove('shake');void obj.offsetWidth;obj.classList.add('shake');setTimeout(()=>obj.classList.remove('shake'),300)}if(state.errors>=2&&!state.helped){state.helped=true;showHint()}}
@@ -310,7 +419,7 @@ if(letter!==expect){wrong();return}state.errors=0;if(state.mode==='tutorial'){
  complete();return
  }
 state.typed+=letter;tone(410+state.typed.length*85,.075,'sine',.028);refreshSlots();status('Правильно! Продолжай печатать.','ok');if(state.helped)showHint();if(state.typed===task.word)complete()}
-app.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let action=b.dataset.action;if(b.dataset.letter){keyInput(b.dataset.letter);return}if(!action)return;switch(action){case 'start': {let name=document.getElementById('player');state.player=(name?.value||'').trim().slice(0,25);state.score=0;tutorial();break}case 'restart':state.score=0;state.stageIndex=0;state.player='';intro();break;case 'nextStage':startStage(state.doneStage+1);break;case 'help':state.helped=true;showHint();break;case 'read':speak();break;case 'mute':state.mute=!state.mute;b.textContent=state.mute?'🔇':'🔊';if(state.mute){try{window.speechSynthesis.cancel()}catch(e){}}break;case 'backspace':backspace();break;case 'print':window.print();break}});
+app.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let action=b.dataset.action;if(b.dataset.letter){keyInput(b.dataset.letter);return}if(!action)return;switch(action){case 'start': {let name=document.getElementById('player');state.player=(name?.value||'').trim().slice(0,25);state.score=0;tutorial();break}case 'restart':state.score=0;state.stageIndex=0;state.player='';intro();break;case 'nextStage':startStage(state.doneStage+1);break;case 'help':state.helped=true;showHint();break;case 'read':speak();break;case 'mute':state.mute=!state.mute;b.textContent=state.mute?'🔇':'🔊';if(state.mute){try{window.speechSynthesis.cancel()}catch(e){}}break;case 'backspace':backspace();break;case 'diploma':openDiploma();break}});
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;let tag=document.activeElement?.tagName;if(tag==='INPUT'||tag==='TEXTAREA'){if(e.key==='Enter'&&state.mode==='intro'){e.preventDefault();document.querySelector('[data-action="start"]')?.click()}return}if(state.mode==='playing'||state.mode==='tutorial'){if(e.key==='Backspace'){e.preventDefault();backspace();return}if(e.key.length===1){e.preventDefault();keyInput(e.key)}}});
 intro();
 </script>
