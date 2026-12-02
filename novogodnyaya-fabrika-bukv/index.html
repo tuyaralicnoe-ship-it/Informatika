@@ -184,6 +184,41 @@ body:has(.focus-game) .scene-bg{filter:brightness(.7);}
  .focus-game .task-main:has(.blank-word) .blank-letter{height:60px;font-size:48px}
  .focus-game .task-main:has(.sample-word):not(:has(.final-task)) .exercise-image{max-height:155px}
 }
+
+/* Версия 5: исправленная компоновка учебного задания на мобильном экране.
+   Высота задания рассчитывается по содержимому: инструкции, буква и кнопки не перекрывают друг друга. */
+@media (max-width: 580px){
+ .game-wrap:has(.focus-game){height:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+ .focus-game{display:block;flex:0 0 auto;min-height:0}
+ .focus-game .task-panel,
+ .focus-game .task-panel:has(.exercise-image){height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;gap:8px;padding:12px 12px 12px;overflow:hidden}
+ .focus-game .task-top{align-items:center;flex-wrap:wrap;row-gap:5px}
+ .focus-game .task-title{font-size:clamp(23px,5.9vw,29px);line-height:1.14;letter-spacing:-.4px;margin:0}
+ .focus-game .task-desc{font-size:clamp(13px,3.55vw,16px);line-height:1.32;margin:0}
+ .focus-game .task-main{flex:0 0 auto;min-height:0;max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:5px 0 6px;overflow:visible}
+ .focus-game .target-letter{font-size:clamp(72px,20vw,96px);line-height:1.05;max-height:none;margin:1px auto}
+ .focus-game .tap-letter-label{font-size:12px;line-height:1.2;margin:0}
+ .focus-game .tap-letter-label:empty{display:none}
+ .focus-game .learned-letters{gap:4px;margin:4px auto 0}
+ .focus-game .learned-letter{width:clamp(29px,8vw,38px);height:clamp(29px,8vw,38px);font-size:20px}
+ .focus-game .task-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;position:relative;min-height:0;gap:6px;padding:5px 0 0;border-top:1px solid #e8eff6}
+ .focus-game .task-bottom>div{flex:0 0 auto;display:flex;gap:6px;margin-left:auto}
+ .focus-game .status-note{font-size:12px;line-height:1.25;flex:1 1 140px;min-width:0}
+ .focus-game .btn{font-size:12px;padding:8px 9px;min-height:38px}
+ .focus-game .task-panel:has(.exercise-image) .task-main{flex:0 0 auto;gap:5px}
+ .focus-game .exercise-image{max-height:clamp(92px,15dvh,128px);max-width:73%}
+ .focus-game .exercise-image.small{max-height:clamp(70px,12dvh,100px)}
+ .focus-game .blank-word{gap:4px;flex-wrap:nowrap}
+ .focus-game .blank-letter{height:39px;font-size:26px}
+ .focus-game .typing-slots{flex-wrap:wrap;gap:4px}
+ .focus-game .slot{min-width:clamp(25px,6.9vw,35px);height:37px;font-size:22px}
+ .focus-game .final-task{flex-direction:row;gap:8px;align-items:center}
+ .real-kbd{flex:0 0 auto}
+}
+@media (max-width: 390px){
+ .focus-game .task-bottom .status-note{flex-basis:100%}
+ .focus-game .task-bottom>div{width:100%;justify-content:flex-end}
+}
 </style>
 </head>
 <body>
@@ -235,7 +270,7 @@ function keyboard(){
 function bulbs(){let lit=state.stageIndex===0?state.taskIndex:7;return `<div class="bulbs">${Array.from({length:7},(_,i)=>`<span class="bulb ${i<lit?'lit':''}"></span>`).join('')}</div>`}
 function machine(){let stage=STAGES[state.stageIndex];let task=stage.tasks[state.taskIndex];let prog=(state.taskIndex/stage.tasks.length)*100;let nextTaskText=state.mode==='tutorial'?'Смотри: буква А подсвечена. Нажми её!':stage.kind==='letter'?'Найди букву и включи лампочку!':stage.kind==='first'?'Найди первую букву и получи игрушку!':stage.kind==='word'?'С каждой буквой подарок становится красивее!':'Напечатай слово и открой большой подарок!';return `<aside class="panel sidebar"><div class="robot-top"><img class="robot-mini" src="${asset('robot')}" alt="Новогодний робот-помощник"><div id="robot-bubble" class="bubble">${nextTaskText}</div></div><div class="factory-desk"><div class="factory-label">🏭 ${stage.short} · ${state.taskIndex+1}/${stage.tasks.length}</div>${bulbs()}<div class="belt-wrap"><div class="belt"></div><img class="belt-station" id="belt-gift" src="${asset('gift_without_bow')}" alt="Подарок на конвейере"><img id="belt-bow" class="belt-bow" src="${asset('bow')}" alt=""></div><div class="level-progress" aria-label="Прогресс цеха"><div id="level-fill" style="width:${prog}%"></div></div><div class="sparkline">✦ ✧ ✦ ✧ ✦</div></div></aside>`}
 function taskHead(){let s=STAGES[state.stageIndex],t=s.tasks[state.taskIndex],tut=state.mode==='tutorial';return `<div class="task-top"><div class="eyebrow">${tut?'ОБУЧЕНИЕ УПРАВЛЕНИЮ':'ЗАДАНИЕ '+(state.taskIndex+1)+' ИЗ '+s.tasks.length}</div><div class="stage-tag">${tut?'👋 Попробуй!':'🏭 ЦЕХ '+s.order+' ИЗ 4'}</div></div><h2 class="task-title">${tut?'Попробуй нажать букву А':s.title}</h2><p class="task-desc">${tut?'Найди подсвеченную букву А на клавиатуре.':s.intro}</p>`}
-function renderTaskMain(){let s=STAGES[state.stageIndex],t=s.tasks[state.taskIndex];if(state.mode==='tutorial'||s.kind==='letter'){let letter=state.mode==='tutorial'?'А':t.key;return `<div class="target-letter" id="task-object" aria-label="Буква ${letter}">${letter}</div><div class="tap-letter-label">Нажми эту букву на клавиатуре</div>${s.kind==='letter'?`<div class="learned-letters" aria-label="Найденные буквы">${s.tasks.map((it,i)=>`<span class="learned-letter ${i<state.taskIndex?'done':i===state.taskIndex?'current':''}">${i<state.taskIndex?it.key:i===state.taskIndex?'?':'·'}</span>`).join('')}</div>`:''}`}
+function renderTaskMain(){let s=STAGES[state.stageIndex],t=s.tasks[state.taskIndex];if(state.mode==='tutorial'||s.kind==='letter'){let letter=state.mode==='tutorial'?'А':t.key;return `<div class="target-letter" id="task-object" aria-label="Буква ${letter}">${letter}</div><div class="tap-letter-label">${state.mode==='tutorial'?'':'Нажми эту букву на клавиатуре'}</div>${state.mode!=='tutorial'&&s.kind==='letter'?`<div class="learned-letters" aria-label="Найденные буквы">${s.tasks.map((it,i)=>`<span class="learned-letter ${i<state.taskIndex?'done':i===state.taskIndex?'current':''}">${i<state.taskIndex?it.key:i===state.taskIndex?'?':'·'}</span>`).join('')}</div>`:''}`}
 if(s.kind==='first'){return `<img class="exercise-image" id="task-object" src="${asset(t.img)}" alt="${esc(t.word)}"><div class="blank-word">${[...t.word].map((c,i)=>`<span class="blank-letter ${i===0?'missing':''}">${i===0?'?':c}</span>`).join('')}</div>`}
 if(s.kind==='final'){return `<div class="final-task"><div class="present-main" id="task-object"><img src="${asset('gift_without_bow')}" alt="Подарок для упаковки"><div id="ribbon-v" class="present-ribbon v"></div><div id="ribbon-h" class="present-ribbon h"></div><img id="ribbon-bow" class="present-bow" src="${asset('bow')}" alt=""></div><div class="final-copy"><div class="sample-word">${t.word}</div><div class="typing-slots" id="typing-slots">${slots(t.word)}</div></div></div>`}
 return `<img class="exercise-image small" id="task-object" src="${asset(t.img)}" alt="${esc(t.word)}"><div class="sample-word">${t.word}</div><div class="typing-slots" id="typing-slots">${slots(t.word)}</div>`}
@@ -256,7 +291,14 @@ function wrong(isEnglish=false){state.errors++;wrongTone();status(isEnglish?'П�
 function showHint(){let key=nextKey();document.querySelectorAll('.key').forEach(el=>el.classList.toggle('hint',el.dataset.letter===key));status(`Подсказка: найди подсвеченную букву ${key}.`,'ok');let bub=document.getElementById('robot-bubble');if(bub)bub.textContent=`Смотри! Буква ${key} светится на клавиатуре. Нажми её!`}
 function backspace(){if(state.mode!=='playing'||state.locked)return;let s=STAGES[state.stageIndex];if(s.kind==='word'||s.kind==='final'){if(state.typed.length){state.typed=state.typed.slice(0,-1);status('Последняя буква удалена. Продолжай!');refreshSlots();if(state.helped)showHint();tone(320,.05,'sine',.015)}}}
 function keyInput(raw){if(state.locked)return;if(state.mode!=='playing'&&state.mode!=='tutorial')return;let letter=String(raw).toLocaleUpperCase('ru-RU');if(letter==='BACKSPACE'){backspace();return}if(!/^[А-ЯЁ]$/.test(letter)){if(/^[A-Z]$/.test(letter))wrong(true);return}let expect=nextKey();if(!expect)return;let key=document.querySelector(`.key[data-letter="${letter}"]`);if(key){key.classList.add('pressed');setTimeout(()=>key.classList.remove('pressed'),130)}
-if(letter!==expect){wrong();return}state.errors=0;if(state.mode==='tutorial'){state.locked=true;successTone();toast('ПОЛУЧИЛОСЬ! ⭐');burst('🎉',9);setTimeout(()=>startStage(0),1000);return}let s=STAGES[state.stageIndex],task=s.tasks[state.taskIndex];if(s.kind==='letter'||s.kind==='first'){
+if(letter!==expect){wrong();return}state.errors=0;if(state.mode==='tutorial'){
+ state.locked=true;
+ const targetEl=document.getElementById('task-object');
+ if(targetEl){targetEl.textContent='А ✓';targetEl.classList.add('correct-key');}
+ status('Правильно! Ты нашёл букву А.','ok');
+ successTone();toast('ПОЛУЧИЛОСЬ! ⭐');burst('🎉',9);
+ setTimeout(()=>startStage(0),1800);return
+ }let s=STAGES[state.stageIndex],task=s.tasks[state.taskIndex];if(s.kind==='letter'||s.kind==='first'){
  if(s.kind==='first'){
    const blank=document.querySelector('.blank-letter.missing');
    if(blank){blank.textContent=letter;blank.classList.remove('missing');blank.classList.add('correct');}
