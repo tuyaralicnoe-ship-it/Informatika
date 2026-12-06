@@ -1,0 +1,4 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const bg = $('bgm');
+bg.volume = .15;
